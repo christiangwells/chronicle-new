@@ -1,5 +1,4 @@
 import { createServerFn } from '@tanstack/react-start'
-import dayjs from 'dayjs'
 
 import { prisma } from '~/db'
 import {
@@ -25,8 +24,8 @@ export const searchEntries = createServerFn()
       const where: Prisma.EntryWhereInput = {
         authorId: userId,
         date: {
-          gte: from ? dayjs(from).startOf('day').toDate() : undefined,
-          lte: to ? dayjs(to).endOf('day').toDate() : undefined,
+          gte: from,
+          lte: to && `${to}T23:59`,
         },
         // Note: SQLite LIKE is only case insensitive for ASCII characters
         AND: [

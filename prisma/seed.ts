@@ -4,6 +4,7 @@ import dayjs, { type Dayjs } from 'dayjs'
 import { prisma } from '~/db'
 import { type Tag } from '~/generated/prisma/client'
 import { auth } from '~/lib/auth'
+import { toDateTimeLocal } from '~/lib/dates'
 import { htmlToPlainText } from '~/lib/html'
 
 async function main() {
@@ -93,10 +94,12 @@ async function createEntries(userId: string, allTags: Tag[]) {
 }
 
 function createEntryInput(day: Dayjs, allTags: Tag[]) {
-  const date = faker.date.between({
-    from: day.toISOString(),
-    to: day.endOf('day').toISOString(),
-  })
+  const date = toDateTimeLocal(
+    faker.date.between({
+      from: day.toISOString(),
+      to: day.endOf('day').toISOString(),
+    }),
+  )
 
   const title = faker.lorem.words({ min: 0, max: 5 })
 

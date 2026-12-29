@@ -9,13 +9,14 @@ export const getEntriesOnThisDay = createServerFn()
   .handler(async ({ context }): Promise<EntryWithTags[]> => {
     const userId = context.session.user.id
 
-    // TODO: when session/setting timezones are a thing this needs to be updated
+    // TODO: "now" is the server's, not the reader's
+    // https://github.com/christiangwells/chronicle-new/issues/1
     const rows = await prisma.$queryRaw<Array<{ id: number }>>`
       SELECT id
       FROM entry
       WHERE authorId = ${userId}
-        AND strftime('%m-%d', date, 'localtime') = strftime('%m-%d', 'now', 'localtime')
-        AND strftime('%Y', date, 'localtime') < strftime('%Y', 'now', 'localtime')
+        AND strftime('%m-%d', date) = strftime('%m-%d', 'now', 'localtime')
+        AND strftime('%Y', date) < strftime('%Y', 'now', 'localtime')
       ORDER BY date DESC
       LIMIT 5
     `

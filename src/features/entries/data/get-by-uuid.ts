@@ -1,6 +1,5 @@
 import { notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import dayjs from 'dayjs'
 
 import { prisma } from '~/db'
 import { EntryContextType, type EntryWithTags } from '~/features/entries/types'
@@ -59,9 +58,8 @@ function isEntryContextValid(
 ): boolean {
   switch (contextType) {
     case EntryContextType.month:
-      return dayjs(entry.date).isSame(contextId, 'month')
     case EntryContextType.date:
-      return dayjs(entry.date).isSame(contextId, 'day')
+      return entry.date.startsWith(contextId)
     case EntryContextType.tag:
       return entry.tags.some((tag) => tag.text === contextId)
     default:

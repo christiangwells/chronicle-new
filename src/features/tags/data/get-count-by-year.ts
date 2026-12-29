@@ -10,11 +10,10 @@ export const getTagCountsByYear = createServerFn()
   .handler(async ({ context }): Promise<Record<Year, TagCount[]>> => {
     const userId = context.session.user.id
 
-    // TODO: when session/setting timezones are a thing this needs to be updated
     const rows = await prisma.$queryRaw<
       Array<{ year: string; text: string; count: number }>
     >`
-      SELECT strftime('%Y', e.date, 'localtime') AS year,
+      SELECT strftime('%Y', e.date) AS year,
              t.text AS text,
              COUNT(*) AS count
       FROM tag t

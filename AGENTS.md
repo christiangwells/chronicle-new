@@ -17,7 +17,7 @@ Chronicle is a personal journal app: authenticated users write dated rich-text e
 
 ## Stack
 
-- Node 24 (`.nvmrc`), Yarn 4 (do not use npm/pnpm; `README.md` is stale template text and mentions pnpm).
+- Node 24 (`.nvmrc`), Yarn 4 (do not use npm/pnpm; setup steps are in `README.md`, but most of the rest of that file is template text).
 - TanStack Start (SSR via Vite + Nitro), TanStack Router (file-based), TanStack Query, TanStack Form.
 - Prisma 7 with `prisma-client` generator and the `better-sqlite3` driver adapter.
 - Auth: `better-auth` (email + password), using the Prisma adapter.
@@ -46,7 +46,7 @@ Chronicle is a personal journal app: authenticated users write dated rich-text e
 - Dev server: `yarn dev` (http://localhost:3001)
 - Build: `yarn build`
 - Run production build: `yarn start`
-- Tests: `yarn test` (Vitest + Testing Library + jsdom; no tests exist yet)
+- Tests: `yarn test` (Vitest + Testing Library; database tests run against a temporary SQLite database, see `src/test/`)
 - Lint: `yarn lint`
 - Format: `yarn format`
 - Autofix lint + format (touched files only, preferred): `yarn prettier --write <files> && yarn eslint --fix <files>`
@@ -71,6 +71,7 @@ A Husky pre-commit hook runs `lint-staged` (prettier + eslint on staged files).
   2.  `yarn db:migrate` (or `yarn db:push` for local iteration)
   3.  `yarn db:seed` if seed data needs updates
 - There is no `prisma/migrations` directory yet; the database has been managed with `db:push`. Ask before introducing the first migration.
+- `Entry.date` is a string holding the date as the author wrote it (`2026-10-01T09:00`), with no timezone. Never convert it; see `docs/adr/0001-store-entry-dates-as-written.md`.
 - `User`, `Session`, `Account`, and `Verification` models are owned by better-auth; keep them compatible with its expected schema.
 - Tables are mapped to lowercase names via `@@map` (e.g. `entry`, `tag`); use those names in `$queryRaw`.
 

@@ -2,11 +2,18 @@ import { z } from 'zod'
 
 import { tagInputSchema } from '~/features/tags/lib'
 
+// Entry dates are stored as written, so they must not have an offset or a "Z"
+const entryDateSchema = z.iso
+  .datetime({
+    local: true,
+    precision: -1, // minutes
+    error: 'A valid date is required',
+  })
+  .refine((date) => !date.endsWith('Z'), { error: 'A valid date is required' })
+
 export const entrySchema = z
   .object({
-    date: z.string().refine((date) => !Number.isNaN(Date.parse(date)), {
-      message: 'A valid date is required',
-    }),
+    date: entryDateSchema,
     title: z.string(),
     text: z.string(),
     tags: z.array(tagInputSchema),

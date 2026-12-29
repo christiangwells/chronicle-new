@@ -28,7 +28,9 @@ model Entry {
   id        Int      @id @default(autoincrement())
   uuid      String   @unique @default(uuid())
   authorId  String
-  date      DateTime
+  // Local date-time as written by the author, e.g. 2026-10-01T09:00. Deliberately not a DateTime,
+  // see docs/adr/0001-store-entry-dates-as-written.md
+  date      String
   title     String?
   text      String
   // Plain text version of `text` (which is HTML) for keyword search

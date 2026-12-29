@@ -38,7 +38,7 @@ export const createEntry = createServerFn()
 
     return prisma.entry.create({
       data: {
-        date: new Date(input.date),
+        date: input.date,
         title: input.title?.trim() || null,
         text: input.text,
         plainText: htmlToPlainText(input.text),

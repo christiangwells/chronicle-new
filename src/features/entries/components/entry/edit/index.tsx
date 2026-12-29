@@ -147,7 +147,7 @@ function getDefaultValues(entry?: EntryWithTags) {
   }
 
   return {
-    date: toDateTimeLocal(entry.date), // TODO: does this actually make sense? Can't it just be kept as UTC?
+    date: entry.date,
     title: entry.title ?? '',
     text: entry.text,
     tags: entry.tags.map(

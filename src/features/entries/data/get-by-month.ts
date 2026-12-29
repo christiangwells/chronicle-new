@@ -1,5 +1,4 @@
 import { createServerFn } from '@tanstack/react-start'
-import dayjs from 'dayjs'
 
 import { prisma } from '~/db'
 import type { EntryWithTags } from '~/features/entries/types'
@@ -11,13 +10,10 @@ export const getEntriesByMonth = createServerFn()
   .handler(async ({ context, data: { month } }): Promise<EntryWithTags[]> => {
     const userId = context.session.user.id
 
-    const start = dayjs(month).startOf('month')
-    const end = start.endOf('month')
-
     return prisma.entry.findMany({
       where: {
         authorId: userId,
-        date: { gte: start.toDate(), lte: end.toDate() },
+        date: { startsWith: month },
       },
       orderBy: { date: 'desc' },
       include: { tags: true },

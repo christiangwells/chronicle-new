@@ -1,20 +1,74 @@
-Welcome to your new TanStack app!
+# Chronicle
+
+A personal journal: write dated entries, tag them, and browse them by month, date or tag.
 
 # Getting Started
 
-To run this application:
+These steps assume macOS or Linux.
+
+## 1. Install Node
+
+The Node version is pinned in `.nvmrc`. If you use [mise](https://mise.jdx.dev), it ignores `.nvmrc` until you turn that on:
 
 ```bash
-pnpm install
-pnpm start
+mise settings add idiomatic_version_file_enable_tools node
+mise install
 ```
+
+Check that `node -v` matches `.nvmrc` when run from this directory.
+
+## 2. Install Yarn
+
+This project uses Yarn 4. [Yarn Switch](https://yarnpkg.com/getting-started/install) runs the version set by `packageManager` in `package.json`:
+
+```bash
+curl -sS https://repo.yarnpkg.com/install | bash
+```
+
+Restart your terminal and editor, then check that `yarn --version` matches `packageManager`.
+
+## 3. Install dependencies
+
+```bash
+yarn install
+```
+
+If you change Node version later and see an error about `better-sqlite3` being compiled for a different version, run `yarn rebuild better-sqlite3`.
+
+## 4. Set environment variables
+
+```bash
+cp .env.template .env.local
+openssl rand -base64 32
+```
+
+Set `BETTER_AUTH_SECRET` in `.env.local` to the output of the second command. The other defaults work for local development.
+
+The file must be called `.env.local`, not `.env`. The `db:*` scripts only read `.env.local`, and without it they fail with `Cannot resolve environment variable: DATABASE_URL`.
+
+## 5. Create the database
+
+```bash
+yarn db:push
+yarn db:seed
+```
+
+Seeding **deletes all existing entries, tags and users**, then creates sample entries. Log in to them with `test@email.com` and `testing123`.
+
+## 6. Start the app
+
+```bash
+yarn dev
+```
+
+The app runs at http://localhost:3001.
 
 # Building For Production
 
 To build this application for production:
 
 ```bash
-pnpm build
+yarn build
 ```
 
 ## Testing
@@ -22,7 +76,7 @@ pnpm build
 This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:
 
 ```bash
-pnpm test
+yarn test
 ```
 
 ## Styling
@@ -34,9 +88,9 @@ This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
 This project uses [eslint](https://eslint.org/) and [prettier](https://prettier.io/) for linting and formatting. Eslint is configured using [tanstack/eslint-config](https://tanstack.com/config/latest/docs/eslint). The following scripts are available:
 
 ```bash
-pnpm lint
-pnpm format
-pnpm check
+yarn lint
+yarn format
+yarn check
 ```
 
 ## Shadcn
@@ -44,7 +98,7 @@ pnpm check
 Add components using the latest version of [Shadcn](https://ui.shadcn.com/).
 
 ```bash
-pnpm dlx shadcn@latest add button
+yarn dlx shadcn@latest add button
 ```
 
 ## Routing
@@ -149,7 +203,7 @@ React-Query is an excellent addition or alternative to route loading and integra
 First add your dependencies:
 
 ```bash
-pnpm add @tanstack/react-query @tanstack/react-query-devtools
+yarn add @tanstack/react-query @tanstack/react-query-devtools
 ```
 
 Next we'll need to create a query client and provider. We recommend putting those in `main.tsx`.
@@ -230,7 +284,7 @@ Another common requirement for React applications is state management. There are
 First you need to add TanStack Store as a dependency:
 
 ```bash
-pnpm add @tanstack/store
+yarn add @tanstack/store
 ```
 
 Now let's create a simple counter in the `src/App.tsx` file as a demonstration.

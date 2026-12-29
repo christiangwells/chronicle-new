@@ -38,7 +38,7 @@ export type EntryMinAggregateOutputType = {
   id: number | null
   uuid: string | null
   authorId: string | null
-  date: Date | null
+  date: string | null
   title: string | null
   text: string | null
   plainText: string | null
@@ -50,7 +50,7 @@ export type EntryMaxAggregateOutputType = {
   id: number | null
   uuid: string | null
   authorId: string | null
-  date: Date | null
+  date: string | null
   title: string | null
   text: string | null
   plainText: string | null
@@ -207,7 +207,7 @@ export type EntryGroupByOutputType = {
   id: number
   uuid: string
   authorId: string
-  date: Date
+  date: string
   title: string | null
   text: string
   plainText: string
@@ -242,7 +242,7 @@ export type EntryWhereInput = {
   id?: Prisma.IntFilter<"Entry"> | number
   uuid?: Prisma.StringFilter<"Entry"> | string
   authorId?: Prisma.StringFilter<"Entry"> | string
-  date?: Prisma.DateTimeFilter<"Entry"> | Date | string
+  date?: Prisma.StringFilter<"Entry"> | string
   title?: Prisma.StringNullableFilter<"Entry"> | string | null
   text?: Prisma.StringFilter<"Entry"> | string
   plainText?: Prisma.StringFilter<"Entry"> | string
@@ -273,7 +273,7 @@ export type EntryWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.EntryWhereInput[]
   NOT?: Prisma.EntryWhereInput | Prisma.EntryWhereInput[]
   authorId?: Prisma.StringFilter<"Entry"> | string
-  date?: Prisma.DateTimeFilter<"Entry"> | Date | string
+  date?: Prisma.StringFilter<"Entry"> | string
   title?: Prisma.StringNullableFilter<"Entry"> | string | null
   text?: Prisma.StringFilter<"Entry"> | string
   plainText?: Prisma.StringFilter<"Entry"> | string
@@ -307,7 +307,7 @@ export type EntryScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Entry"> | number
   uuid?: Prisma.StringWithAggregatesFilter<"Entry"> | string
   authorId?: Prisma.StringWithAggregatesFilter<"Entry"> | string
-  date?: Prisma.DateTimeWithAggregatesFilter<"Entry"> | Date | string
+  date?: Prisma.StringWithAggregatesFilter<"Entry"> | string
   title?: Prisma.StringNullableWithAggregatesFilter<"Entry"> | string | null
   text?: Prisma.StringWithAggregatesFilter<"Entry"> | string
   plainText?: Prisma.StringWithAggregatesFilter<"Entry"> | string
@@ -317,7 +317,7 @@ export type EntryScalarWhereWithAggregatesInput = {
 
 export type EntryCreateInput = {
   uuid?: string
-  date: Date | string
+  date: string
   title?: string | null
   text: string
   plainText?: string
@@ -331,7 +331,7 @@ export type EntryUncheckedCreateInput = {
   id?: number
   uuid?: string
   authorId: string
-  date: Date | string
+  date: string
   title?: string | null
   text: string
   plainText?: string
@@ -342,7 +342,7 @@ export type EntryUncheckedCreateInput = {
 
 export type EntryUpdateInput = {
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  date?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   text?: Prisma.StringFieldUpdateOperationsInput | string
   plainText?: Prisma.StringFieldUpdateOperationsInput | string
@@ -356,7 +356,7 @@ export type EntryUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  date?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   text?: Prisma.StringFieldUpdateOperationsInput | string
   plainText?: Prisma.StringFieldUpdateOperationsInput | string
@@ -369,7 +369,7 @@ export type EntryCreateManyInput = {
   id?: number
   uuid?: string
   authorId: string
-  date: Date | string
+  date: string
   title?: string | null
   text: string
   plainText?: string
@@ -379,7 +379,7 @@ export type EntryCreateManyInput = {
 
 export type EntryUpdateManyMutationInput = {
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  date?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   text?: Prisma.StringFieldUpdateOperationsInput | string
   plainText?: Prisma.StringFieldUpdateOperationsInput | string
@@ -391,7 +391,7 @@ export type EntryUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  date?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   text?: Prisma.StringFieldUpdateOperationsInput | string
   plainText?: Prisma.StringFieldUpdateOperationsInput | string
@@ -543,7 +543,7 @@ export type EntryUncheckedUpdateManyWithoutTagsNestedInput = {
 
 export type EntryCreateWithoutAuthorInput = {
   uuid?: string
-  date: Date | string
+  date: string
   title?: string | null
   text: string
   plainText?: string
@@ -555,7 +555,7 @@ export type EntryCreateWithoutAuthorInput = {
 export type EntryUncheckedCreateWithoutAuthorInput = {
   id?: number
   uuid?: string
-  date: Date | string
+  date: string
   title?: string | null
   text: string
   plainText?: string
@@ -596,7 +596,7 @@ export type EntryScalarWhereInput = {
   id?: Prisma.IntFilter<"Entry"> | number
   uuid?: Prisma.StringFilter<"Entry"> | string
   authorId?: Prisma.StringFilter<"Entry"> | string
-  date?: Prisma.DateTimeFilter<"Entry"> | Date | string
+  date?: Prisma.StringFilter<"Entry"> | string
   title?: Prisma.StringNullableFilter<"Entry"> | string | null
   text?: Prisma.StringFilter<"Entry"> | string
   plainText?: Prisma.StringFilter<"Entry"> | string
@@ -606,7 +606,7 @@ export type EntryScalarWhereInput = {
 
 export type EntryCreateWithoutTagsInput = {
   uuid?: string
-  date: Date | string
+  date: string
   title?: string | null
   text: string
   plainText?: string
@@ -619,7 +619,7 @@ export type EntryUncheckedCreateWithoutTagsInput = {
   id?: number
   uuid?: string
   authorId: string
-  date: Date | string
+  date: string
   title?: string | null
   text: string
   plainText?: string
@@ -651,7 +651,7 @@ export type EntryUpdateManyWithWhereWithoutTagsInput = {
 export type EntryCreateManyAuthorInput = {
   id?: number
   uuid?: string
-  date: Date | string
+  date: string
   title?: string | null
   text: string
   plainText?: string
@@ -661,7 +661,7 @@ export type EntryCreateManyAuthorInput = {
 
 export type EntryUpdateWithoutAuthorInput = {
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  date?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   text?: Prisma.StringFieldUpdateOperationsInput | string
   plainText?: Prisma.StringFieldUpdateOperationsInput | string
@@ -673,7 +673,7 @@ export type EntryUpdateWithoutAuthorInput = {
 export type EntryUncheckedUpdateWithoutAuthorInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  date?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   text?: Prisma.StringFieldUpdateOperationsInput | string
   plainText?: Prisma.StringFieldUpdateOperationsInput | string
@@ -685,7 +685,7 @@ export type EntryUncheckedUpdateWithoutAuthorInput = {
 export type EntryUncheckedUpdateManyWithoutAuthorInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  date?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   text?: Prisma.StringFieldUpdateOperationsInput | string
   plainText?: Prisma.StringFieldUpdateOperationsInput | string
@@ -695,7 +695,7 @@ export type EntryUncheckedUpdateManyWithoutAuthorInput = {
 
 export type EntryUpdateWithoutTagsInput = {
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  date?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   text?: Prisma.StringFieldUpdateOperationsInput | string
   plainText?: Prisma.StringFieldUpdateOperationsInput | string
@@ -708,7 +708,7 @@ export type EntryUncheckedUpdateWithoutTagsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  date?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   text?: Prisma.StringFieldUpdateOperationsInput | string
   plainText?: Prisma.StringFieldUpdateOperationsInput | string
@@ -720,7 +720,7 @@ export type EntryUncheckedUpdateManyWithoutTagsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  date?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   text?: Prisma.StringFieldUpdateOperationsInput | string
   plainText?: Prisma.StringFieldUpdateOperationsInput | string
@@ -835,7 +835,7 @@ export type $EntryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     id: number
     uuid: string
     authorId: string
-    date: Date
+    date: string
     title: string | null
     text: string
     plainText: string
@@ -1269,7 +1269,7 @@ export interface EntryFieldRefs {
   readonly id: Prisma.FieldRef<"Entry", 'Int'>
   readonly uuid: Prisma.FieldRef<"Entry", 'String'>
   readonly authorId: Prisma.FieldRef<"Entry", 'String'>
-  readonly date: Prisma.FieldRef<"Entry", 'DateTime'>
+  readonly date: Prisma.FieldRef<"Entry", 'String'>
   readonly title: Prisma.FieldRef<"Entry", 'String'>
   readonly text: Prisma.FieldRef<"Entry", 'String'>
   readonly plainText: Prisma.FieldRef<"Entry", 'String'>
