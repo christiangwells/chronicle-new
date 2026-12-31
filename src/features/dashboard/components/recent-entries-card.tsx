@@ -21,6 +21,7 @@ import {
   EmptyTitle,
 } from '~/components/ui/empty'
 import { Separator } from '~/components/ui/separator'
+import { getEntryContext } from '~/features/entries/entry-context'
 import { EntryContextType, type EntryWithTags } from '~/features/entries/types'
 import { cn } from '~/lib/utils'
 
@@ -73,8 +74,7 @@ export const RecentEntriesCard: React.FC<{ entries: EntryWithTags[] }> = ({
                 <Link
                   to="/entries/by/$contextType/$contextId/$entryId"
                   params={{
-                    contextType: EntryContextType.month,
-                    contextId: date.format('YYYY-MM'),
+                    ...getEntryContext(entry, EntryContextType.month),
                     entryId: entry.uuid,
                   }}
                   className="hover:bg-muted/50 -mx-2 flex items-center gap-3 rounded-md px-2 py-3"

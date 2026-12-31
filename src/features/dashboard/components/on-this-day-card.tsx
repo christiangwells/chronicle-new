@@ -18,8 +18,8 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty'
+import { getEntryContext } from '~/features/entries/entry-context'
 import { EntryContextType, type EntryWithTags } from '~/features/entries/types'
-import { toDateString } from '~/lib/dates'
 
 export const OnThisDayCard: React.FC<{ entries: EntryWithTags[] }> = ({
   entries,
@@ -58,8 +58,7 @@ export const OnThisDayCard: React.FC<{ entries: EntryWithTags[] }> = ({
                 key={entry.id}
                 to="/entries/by/$contextType/$contextId/$entryId"
                 params={{
-                  contextType: EntryContextType.date,
-                  contextId: toDateString(entry.date),
+                  ...getEntryContext(entry, EntryContextType.date),
                   entryId: entry.uuid,
                 }}
                 className="hover:bg-muted/50 flex flex-col gap-1.5 rounded-lg border p-3"

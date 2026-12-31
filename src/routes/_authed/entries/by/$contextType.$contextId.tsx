@@ -1,10 +1,17 @@
 import {
   createFileRoute,
   Link,
+  notFound,
   Outlet,
   useMatchRoute,
 } from '@tanstack/react-router'
 
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from '~/components/ui/empty'
 import {
   ResizableHandle,
   ResizablePanel,
@@ -12,32 +19,23 @@ import {
 } from '~/components/ui/resizable'
 import { ScrollArea } from '~/components/ui/scroll-area'
 import { Separator } from '~/components/ui/separator'
-import { EntryContextTitle } from '~/features/entries/components/context-title'
 import { EntrySummaryCard } from '~/features/entries/components/summary-card'
+import { getEntriesByContext } from '~/features/entries/data'
 import {
-  getEntriesByDate,
-  getEntriesByMonth,
-  getEntriesByTag,
-} from '~/features/entries/data'
-import { EntryContextType } from '~/features/entries/types'
+  entryContextSchema,
+  getEntryContextTitle,
+} from '~/features/entries/entry-context'
 import { useIsMobile } from '~/hooks/use-mobile'
-import { assertUnreachable } from '~/lib/utils'
 
 export const Route = createFileRoute(
   '/_authed/entries/by/$contextType/$contextId',
 )({
-  loader: ({ params: { contextType, contextId } }) => {
-    switch (contextType) {
-      case EntryContextType.month:
-        return getEntriesByMonth({ data: { month: contextId } })
-      case EntryContextType.date:
-        return getEntriesByDate({ data: { date: contextId } })
-      case EntryContextType.tag:
-        return getEntriesByTag({ data: { tag: contextId } })
-      default:
-        assertUnreachable(contextType)
-    }
+  // Before any loaders, so that the entry routes don't load with an invalid context either
+  beforeLoad: ({ params }) => {
+    if (!entryContextSchema.safeParse(params).success) throw notFound()
   },
+  loader: ({ params: { contextType, contextId } }) =>
+    getEntriesByContext({ data: { contextType, contextId } }),
   component: RouteComponent,
 })
 
@@ -69,13 +67,20 @@ function RouteComponent() {
             <div className="relative my-2 flex items-center justify-center overflow-hidden">
               <Separator />
               <span className="text-muted-foreground shrink-0 px-2 font-bold">
-                <EntryContextTitle
-                  contextType={contextType}
-                  contextId={contextId}
-                />
+                {getEntryContextTitle({ contextType, contextId })}
               </span>
               <Separator />
             </div>
+            {entries.length === 0 && (
+              <Empty>
+                <EmptyHeader>
+                  <EmptyTitle>No entries</EmptyTitle>
+                  <EmptyDescription>
+                    There are no entries for this {contextType}.
+                  </EmptyDescription>
+                </EmptyHeader>
+              </Empty>
+            )}
             {entries.map((entry) => (
               <Link
                 key={entry.id}

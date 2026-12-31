@@ -1,24 +1,24 @@
 import { notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
+import { z } from 'zod'
 
 import { prisma } from '~/db'
-import { EntryContextType, type EntryWithTags } from '~/features/entries/types'
+import {
+  entryContextSchema,
+  isInEntryContext,
+} from '~/features/entries/entry-context'
+import type { EntryWithTags } from '~/features/entries/types'
 import { authMiddleware } from '~/lib/auth/middleware'
-import { assertUnreachable } from '~/lib/utils'
 
 export const getEntryByUuid = createServerFn()
   .middleware([authMiddleware])
   .validator(
-    (data: {
-      contextType?: EntryContextType
-      contextId?: string
-      uuid: string
-    }) => data,
+    z.object({ uuid: z.string(), entryContext: entryContextSchema.optional() }),
   )
   .handler(
     async ({
       context,
-      data: { contextType, contextId, uuid },
+      data: { uuid, entryContext },
     }): Promise<EntryWithTags> => {
       const userId = context.session.user.id
 
@@ -32,37 +32,13 @@ export const getEntryByUuid = createServerFn()
         include: { tags: { orderBy: { text: 'asc' } } },
       })
 
-      // If this is being retrieved as part of a context, validate that it's valid in that
-      if (
-        contextType &&
-        contextId &&
-        !isEntryContextValid(entry, contextType, contextId)
-      ) {
+      // If this is being retrieved as part of a context, validate that it belongs there. This avoids
+      // things like navigating to a month and an entry that is not inside that month, and dealing
+      // with any UX weirdness that arises from that.
+      if (entryContext && !isInEntryContext(entry, entryContext)) {
         throw notFound()
       }
 
       return entry
     },
   )
-
-/**
- * If this is being retrieved as part of a context, validate that it belongs there.
- *
- * This allows us to avoid things like navigating to a month and entry that is not inside
- * that month, and dealing with any UX weirdness that arises from that.
- */
-function isEntryContextValid(
-  entry: EntryWithTags,
-  contextType: EntryContextType,
-  contextId: string,
-): boolean {
-  switch (contextType) {
-    case EntryContextType.month:
-    case EntryContextType.date:
-      return entry.date.startsWith(contextId)
-    case EntryContextType.tag:
-      return entry.tags.some((tag) => tag.text === contextId)
-    default:
-      assertUnreachable(contextType)
-  }
-}

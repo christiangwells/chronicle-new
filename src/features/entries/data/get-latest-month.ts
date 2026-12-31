@@ -1,12 +1,16 @@
 import { createServerFn } from '@tanstack/react-start'
-import dayjs from 'dayjs'
 
 import { prisma } from '~/db'
+import {
+  type EntryContext,
+  getEntryContext,
+} from '~/features/entries/entry-context'
+import { EntryContextType } from '~/features/entries/types'
 import { authMiddleware } from '~/lib/auth/middleware'
 
 export const getLatestEntryMonth = createServerFn()
   .middleware([authMiddleware])
-  .handler(async ({ context }) => {
+  .handler(async ({ context }): Promise<EntryContext | null> => {
     const userId = context.session.user.id
 
     const latestEntry = await prisma.entry.findFirst({
@@ -18,6 +22,5 @@ export const getLatestEntryMonth = createServerFn()
       return null
     }
 
-    const date = dayjs(latestEntry.date)
-    return date.format('YYYY-MM')
+    return getEntryContext(latestEntry, EntryContextType.month)
   })

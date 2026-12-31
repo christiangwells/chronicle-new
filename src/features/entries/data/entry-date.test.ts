@@ -9,8 +9,7 @@ import { createTestUser } from '~/test/server-fn'
 import { EntryContextType } from '../types'
 
 import { createEntry } from './create'
-import { getEntriesByDate } from './get-by-date'
-import { getEntriesByMonth } from './get-by-month'
+import { getEntriesByContext } from './get-by-context'
 import { getEntryByUuid } from './get-by-uuid'
 import { getEntriesCountByDate } from './get-count-by-date'
 import { getEntriesCountByMonth } from './get-count-by-month'
@@ -90,8 +89,11 @@ describe('entry dates', () => {
 
     for (const [year, months] of Object.entries(counts)) {
       for (const [month, count] of Object.entries(months)) {
-        const entries = await getEntriesByMonth({
-          data: { month: `${year}-${month}` },
+        const entries = await getEntriesByContext({
+          data: {
+            contextType: EntryContextType.month,
+            contextId: `${year}-${month}`,
+          },
         })
         expect(entries).toHaveLength(count)
       }
@@ -114,8 +116,11 @@ describe('entry dates', () => {
     for (const [year, months] of Object.entries(counts)) {
       for (const [month, days] of Object.entries(months)) {
         for (const [day, count] of Object.entries(days)) {
-          const entries = await getEntriesByDate({
-            data: { date: `${year}-${month}-${day}` },
+          const entries = await getEntriesByContext({
+            data: {
+              contextType: EntryContextType.date,
+              contextId: `${year}-${month}-${day}`,
+            },
           })
           expect(entries).toHaveLength(count)
         }
@@ -125,8 +130,13 @@ describe('entry dates', () => {
 
   it('finds an entry only under the month and date it was written on', async () => {
     const { uuid } = await create('2026-10-01T00:30')
-    const find = (contextType: EntryContextType, contextId: string) =>
-      getEntryByUuid({ data: { uuid, contextType, contextId } })
+    const find = (
+      contextType: EntryContextType.month | EntryContextType.date,
+      contextId: string,
+    ) =>
+      getEntryByUuid({
+        data: { uuid, entryContext: { contextType, contextId } },
+      })
 
     await expect(find(EntryContextType.month, '2026-10')).resolves.toBeTruthy()
     await expect(
@@ -140,7 +150,10 @@ describe('entry dates', () => {
     await create('2025-12-31T23:59')
     await create('2026-01-01T00:00')
 
-    expect(await getLatestEntryMonth()).toBe('2026-01')
+    expect(await getLatestEntryMonth()).toEqual({
+      contextType: EntryContextType.month,
+      contextId: '2026-01',
+    })
     expect(await getTagCountsByYear()).toEqual({
       2025: [{ text: 'work', count: 1 }],
       2026: [{ text: 'work', count: 1 }],

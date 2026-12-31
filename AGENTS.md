@@ -80,7 +80,7 @@ A Husky pre-commit hook runs `lint-staged` (prettier + eslint on staged files).
 ### Routing
 
 - `_authed/` routes are protected by `authMiddleware` in `src/routes/_authed/route.ts` (redirects to `/login`). `_unauthed/` holds login/register.
-- Entries are browsed via `/entries/by/$contextType/$contextId/$entryId`, where `contextType` is an `EntryContextType` (`month` | `date` | `tag`) from `src/features/entries/types.ts`. Context IDs are `YYYY-MM` (month), `YYYY-MM-DD` (date), or the tag text.
+- Entries are browsed via `/entries/by/$contextType/$contextId/$entryId`, where `contextType` is an `EntryContextType` (`month` | `date` | `tag`) from `src/features/entries/types.ts`. Context IDs are `YYYY-MM` (month), `YYYY-MM-DD` (date), or the tag text. Everything about what a context means (valid IDs, membership, title, where an entry goes after an edit) lives in `src/features/entries/entry-context.ts`.
 - Files prefixed with `-` in `src/routes` (e.g. `-not-found.tsx`) are excluded from routing.
 - Server-only HTTP endpoints use `server.handlers` on a file route (see `src/routes/health.ts`, `src/routes/api/auth/$.ts`).
 

@@ -1,20 +1,21 @@
 import { createServerFn } from '@tanstack/react-start'
 
 import { prisma } from '~/db'
+import {
+  entryContextSchema,
+  getEntryContextWhere,
+} from '~/features/entries/entry-context'
 import type { EntryWithTags } from '~/features/entries/types'
 import { authMiddleware } from '~/lib/auth/middleware'
 
-export const getEntriesByDate = createServerFn()
+export const getEntriesByContext = createServerFn()
   .middleware([authMiddleware])
-  .validator((data: { date: string }) => data)
-  .handler(async ({ context, data: { date } }): Promise<EntryWithTags[]> => {
+  .validator(entryContextSchema)
+  .handler(async ({ context, data }): Promise<EntryWithTags[]> => {
     const userId = context.session.user.id
 
     return prisma.entry.findMany({
-      where: {
-        authorId: userId,
-        date: { startsWith: date },
-      },
+      where: { ...getEntryContextWhere(data), authorId: userId },
       orderBy: { date: 'desc' },
       include: { tags: true },
     })

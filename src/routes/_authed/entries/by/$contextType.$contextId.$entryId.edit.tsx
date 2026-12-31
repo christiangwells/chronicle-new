@@ -6,13 +6,20 @@ import { EditEntry } from '~/features/entries/components/entry/edit'
 import { deleteEntry } from '~/features/entries/data/delete'
 import { getEntryByUuid } from '~/features/entries/data/get-by-uuid'
 import { updateEntry } from '~/features/entries/data/update'
+import {
+  type EntryContext,
+  getEntryContextAfterEdit,
+  isInEntryContext,
+} from '~/features/entries/entry-context'
 import type { EntryInput } from '~/features/entries/lib'
 
 export const Route = createFileRoute(
   '/_authed/entries/by/$contextType/$contextId/$entryId/edit',
 )({
   loader: ({ params: { contextType, contextId, entryId } }) =>
-    getEntryByUuid({ data: { contextType, contextId, uuid: entryId } }),
+    getEntryByUuid({
+      data: { uuid: entryId, entryContext: { contextType, contextId } },
+    }),
   component: RouteComponent,
 })
 
@@ -29,17 +36,23 @@ function RouteComponent() {
       queryClient.invalidateQueries({ queryKey: ['tags'] }),
     ])
 
-  const navigateToEntry = () => {
+  const navigateToEntry = (context: EntryContext) =>
     router.navigate({
       to: '/entries/by/$contextType/$contextId/$entryId',
-      params,
+      params: { ...context, entryId: params.entryId },
     })
-  }
 
   const onSubmit = async (input: EntryInput) => {
-    await updateEntry({ data: { id: entry.id, input } })
-    await invalidate()
-    navigateToEntry()
+    const updatedEntry = await updateEntry({ data: { id: entry.id, input } })
+
+    if (isInEntryContext(updatedEntry, params)) {
+      await invalidate()
+      await navigateToEntry(params)
+    } else {
+      // Leave first, as reloading the entry in a context it's no longer in is a 404
+      await navigateToEntry(getEntryContextAfterEdit(updatedEntry, params))
+      await invalidate()
+    }
   }
 
   const onDelete = async () => {
@@ -54,7 +67,7 @@ function RouteComponent() {
         <CardContent className="flex h-full flex-col">
           <EditEntry
             entry={entry}
-            onCancel={navigateToEntry}
+            onCancel={() => void navigateToEntry(params)}
             onSubmit={onSubmit}
             onDelete={onDelete}
           />

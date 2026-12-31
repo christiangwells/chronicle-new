@@ -4,9 +4,9 @@ import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { Card, CardContent } from '~/components/ui/card'
 import { EditEntry } from '~/features/entries/components/entry/edit'
 import { createEntry } from '~/features/entries/data/create'
+import { getEntryContext } from '~/features/entries/entry-context'
 import type { EntryInput } from '~/features/entries/lib'
 import { EntryContextType } from '~/features/entries/types'
-import { toDateString } from '~/lib/dates'
 
 export const Route = createFileRoute('/_authed/entries/new')({
   component: RouteComponent,
@@ -26,8 +26,7 @@ function RouteComponent() {
     router.navigate({
       to: '/entries/by/$contextType/$contextId/$entryId',
       params: {
-        contextType: EntryContextType.date,
-        contextId: toDateString(entry.date),
+        ...getEntryContext(entry, EntryContextType.date),
         entryId: entry.uuid,
       },
     })

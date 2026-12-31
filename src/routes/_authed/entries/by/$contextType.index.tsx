@@ -13,7 +13,7 @@ export const Route = createFileRoute('/_authed/entries/by/$contextType/')({
         if (latestMonth)
           throw redirect({
             to: '/entries/by/$contextType/$contextId',
-            params: { contextType, contextId: latestMonth },
+            params: latestMonth,
           })
         break
       }

@@ -1,5 +1,3 @@
-export * from './get-by-date'
-export * from './get-by-month'
-export * from './get-by-tag'
+export * from './get-by-context'
 export * from './get-count-by-month'
 export * from './get-count-by-tag'

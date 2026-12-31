@@ -16,7 +16,9 @@ export const Route = createFileRoute(
   '/_authed/entries/by/$contextType/$contextId/$entryId/',
 )({
   loader: ({ params: { contextType, contextId, entryId } }) =>
-    getEntryByUuid({ data: { contextType, contextId, uuid: entryId } }),
+    getEntryByUuid({
+      data: { uuid: entryId, entryContext: { contextType, contextId } },
+    }),
   component: RouteComponent,
   notFoundComponent: NotFoundComponent,
 })
