@@ -2,10 +2,11 @@ import { faker } from '@faker-js/faker'
 import dayjs, { type Dayjs } from 'dayjs'
 
 import { prisma } from '~/db'
+import type { EntryInput } from '~/features/entries/lib'
+import { saveNewEntry } from '~/features/entries/lib/save-entry'
 import { type Tag } from '~/generated/prisma/client'
 import { auth } from '~/lib/auth'
 import { toDateTimeLocal } from '~/lib/dates'
-import { htmlToPlainText } from '~/lib/html'
 
 async function main() {
   console.log('🌱 Seeding database...')
@@ -65,7 +66,6 @@ async function createTags(userId: string) {
 async function createEntries(userId: string, allTags: Tag[]) {
   // Start from yesterday, so any new entries are guaranteed to be the latest
   const startDate = dayjs().subtract(1, 'day').startOf('day')
-  let id = 1
 
   // go back 1000 days
 
@@ -76,24 +76,12 @@ async function createEntries(userId: string, allTags: Tag[]) {
     }
 
     const currentDate = startDate.subtract(i, 'days')
-    const { date, title, text, tags } = createEntryInput(currentDate, allTags)
     // Can't create many because it doesn't allow many-to-many foreign keys
-
-    await prisma.entry.create({
-      data: {
-        id: id++,
-        date,
-        title,
-        text,
-        plainText: htmlToPlainText(text),
-        authorId: userId,
-        tags: { connect: tags },
-      },
-    })
+    await saveNewEntry(userId, createEntryInput(currentDate, allTags))
   }
 }
 
-function createEntryInput(day: Dayjs, allTags: Tag[]) {
+function createEntryInput(day: Dayjs, allTags: Tag[]): EntryInput {
   const date = toDateTimeLocal(
     faker.date.between({
       from: day.toISOString(),
@@ -110,7 +98,11 @@ function createEntryInput(day: Dayjs, allTags: Tag[]) {
 
   const tags = faker.helpers
     .arrayElements(allTags, { min: 0, max: 3 })
-    .map((tag) => ({ id: tag.id }))
+    .map(({ id, text: tagText }) => ({
+      type: 'existing' as const,
+      id,
+      text: tagText,
+    }))
 
   return { date, title, text, tags }
 }

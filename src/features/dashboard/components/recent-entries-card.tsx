@@ -21,7 +21,7 @@ import {
   EmptyTitle,
 } from '~/components/ui/empty'
 import { Separator } from '~/components/ui/separator'
-import { getEntryContext } from '~/features/entries/entry-context'
+import { getEntryContext } from '~/features/entries/lib/entry-context'
 import { EntryContextType, type EntryWithTags } from '~/features/entries/types'
 import { cn } from '~/lib/utils'
 

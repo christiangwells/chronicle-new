@@ -4,7 +4,7 @@ import { prisma } from '~/db'
 import {
   entryContextSchema,
   getEntryContextWhere,
-} from '~/features/entries/entry-context'
+} from '~/features/entries/lib/entry-context'
 import type { EntryWithTags } from '~/features/entries/types'
 import { authMiddleware } from '~/lib/auth/middleware'
 

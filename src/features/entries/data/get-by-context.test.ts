@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   type EntryContext,
   isInEntryContext,
-} from '~/features/entries/entry-context'
+} from '~/features/entries/lib/entry-context'
 import { EntryContextType } from '~/features/entries/types'
 import { createTestUser } from '~/test/server-fn'
 

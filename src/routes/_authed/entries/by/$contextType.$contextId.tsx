@@ -24,7 +24,7 @@ import { getEntriesByContext } from '~/features/entries/data'
 import {
   entryContextSchema,
   getEntryContextTitle,
-} from '~/features/entries/entry-context'
+} from '~/features/entries/lib/entry-context'
 import { useIsMobile } from '~/hooks/use-mobile'
 
 export const Route = createFileRoute(

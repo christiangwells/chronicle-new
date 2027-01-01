@@ -18,7 +18,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '~/components/ui/empty'
-import { getEntryContext } from '~/features/entries/entry-context'
+import { getEntryContext } from '~/features/entries/lib/entry-context'
 import { EntryContextType, type EntryWithTags } from '~/features/entries/types'
 
 export const OnThisDayCard: React.FC<{ entries: EntryWithTags[] }> = ({

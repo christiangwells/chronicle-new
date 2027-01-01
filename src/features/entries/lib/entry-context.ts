@@ -4,7 +4,7 @@ import { z } from 'zod'
 import type { Prisma } from '~/generated/prisma/client'
 import { assertUnreachable } from '~/lib/utils'
 
-import { EntryContextType, type EntryWithTags } from './types'
+import { EntryContextType, type EntryWithTags } from '../types'
 
 /** Rejects ids that can never be valid, e.g. 2026-13 or 2026-02-31. */
 export const entryContextSchema = z.discriminatedUnion('contextType', [

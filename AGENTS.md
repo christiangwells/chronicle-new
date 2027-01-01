@@ -80,7 +80,7 @@ A Husky pre-commit hook runs `lint-staged` (prettier + eslint on staged files).
 ### Routing
 
 - `_authed/` routes are protected by `authMiddleware` in `src/routes/_authed/route.ts` (redirects to `/login`). `_unauthed/` holds login/register.
-- Entries are browsed via `/entries/by/$contextType/$contextId/$entryId`, where `contextType` is an `EntryContextType` (`month` | `date` | `tag`) from `src/features/entries/types.ts`. Context IDs are `YYYY-MM` (month), `YYYY-MM-DD` (date), or the tag text. Everything about what a context means (valid IDs, membership, title, where an entry goes after an edit) lives in `src/features/entries/entry-context.ts`.
+- Entries are browsed via `/entries/by/$contextType/$contextId/$entryId`, where `contextType` is an `EntryContextType` (`month` | `date` | `tag`) from `src/features/entries/types.ts`. Context IDs are `YYYY-MM` (month), `YYYY-MM-DD` (date), or the tag text. Everything about what a context means (valid IDs, membership, title, where an entry goes after an edit) lives in `src/features/entries/lib/entry-context.ts`.
 - Files prefixed with `-` in `src/routes` (e.g. `-not-found.tsx`) are excluded from routing.
 - Server-only HTTP endpoints use `server.handlers` on a file route (see `src/routes/health.ts`, `src/routes/api/auth/$.ts`).
 
@@ -89,6 +89,8 @@ A Husky pre-commit hook runs `lint-staged` (prettier + eslint on staged files).
 - Server functions live in `src/features/<feature>/data/*.ts`, one per file, built with `createServerFn()`.
 - Every user-data server function must use `.middleware([authMiddleware])` and scope queries by `context.session.user.id` (e.g. `where: { authorId: userId }`).
 - Validate input with `.validator(...)`, preferably a zod schema from `src/features/<feature>/lib.ts`.
+- Logic shared within a feature goes in its `lib.ts`. If that gets too big, make it a `lib/` folder with several modules (see `src/features/entries/lib/`). Don't re-export server-only modules from `lib/index.ts`, as client components import it.
+- Only create or update entries through `src/features/entries/lib/save-entry.ts`, including in scripts. It keeps `plainText` (used by search) and tags consistent.
 - Declare explicit return types on handlers (e.g. `Promise<EntryWithTags>`).
 - Route data is usually loaded in a route `loader` and read with `Route.useLoaderData()`. After mutations, call `router.invalidate()`.
 - Where TanStack Query is used, colocate a `use...Query` hook with the server function and wrap it with `useServerFn`.

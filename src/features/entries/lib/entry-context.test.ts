@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
+import { EntryContextType } from '../types'
+
 import {
   entryContextSchema,
   getEntryContext,
   getEntryContextAfterEdit,
   getEntryContextTitle,
 } from './entry-context'
-import { EntryContextType } from './types'
 
 const { month, date, tag } = EntryContextType
 

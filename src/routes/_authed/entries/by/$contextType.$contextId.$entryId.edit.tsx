@@ -6,12 +6,12 @@ import { EditEntry } from '~/features/entries/components/entry/edit'
 import { deleteEntry } from '~/features/entries/data/delete'
 import { getEntryByUuid } from '~/features/entries/data/get-by-uuid'
 import { updateEntry } from '~/features/entries/data/update'
+import type { EntryInput } from '~/features/entries/lib'
 import {
   type EntryContext,
   getEntryContextAfterEdit,
   isInEntryContext,
-} from '~/features/entries/entry-context'
-import type { EntryInput } from '~/features/entries/lib'
+} from '~/features/entries/lib/entry-context'
 
 export const Route = createFileRoute(
   '/_authed/entries/by/$contextType/$contextId/$entryId/edit',
