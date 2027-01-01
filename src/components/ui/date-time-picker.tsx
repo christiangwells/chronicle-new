@@ -24,6 +24,8 @@ interface DateTimePickerProps {
   timeLabel?: string
   showLabels?: boolean
   disabled?: boolean
+  /** Only allow days up to and including today to be picked */
+  disableFuture?: boolean
 }
 
 export function DateTimePicker({
@@ -35,6 +37,7 @@ export function DateTimePicker({
   timeLabel = 'Time',
   showLabels = true,
   disabled = false,
+  disableFuture = false,
 }: DateTimePickerProps) {
   const [open, setOpen] = React.useState(false)
   const id = React.useId()
@@ -72,6 +75,7 @@ export function DateTimePicker({
               selected={date}
               captionLayout="dropdown"
               defaultMonth={date}
+              disabled={disableFuture ? { after: new Date() } : undefined}
               onSelect={(selectedDate) => {
                 if (!selectedDate) return
 

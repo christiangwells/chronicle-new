@@ -66,6 +66,7 @@ export const EditEntry: React.FC<EditEntryProps> = ({
               onChange={field.handleChange}
               onBlur={field.handleBlur}
               showLabels={false}
+              disableFuture
               className="justify-center"
             />
           )}
