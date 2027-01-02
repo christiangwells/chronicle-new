@@ -17,7 +17,7 @@ Chronicle is a personal journal app: authenticated users write dated rich-text e
 
 ## Stack
 
-- Node 24 (`.nvmrc`), Yarn 4 (do not use npm/pnpm; setup steps are in `README.md`, but most of the rest of that file is template text).
+- Node 26 (`.nvmrc`), Yarn 4 (do not use npm/pnpm; setup steps are in `README.md`, but most of the rest of that file is template text).
 - TanStack Start (SSR via Vite + Nitro), TanStack Router (file-based), TanStack Query, TanStack Form.
 - Prisma 7 with `prisma-client` generator and the `better-sqlite3` driver adapter.
 - Auth: `better-auth` (email + password), using the Prisma adapter.

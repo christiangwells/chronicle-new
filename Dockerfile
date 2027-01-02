@@ -1,11 +1,12 @@
 # Keep the Node version in step with .nvmrc. Both images must use the same Debian release, as
 # better-sqlite3 and Prisma's schema engine are native binaries.
-ARG NODE_VERSION=24.15.0
+ARG NODE_VERSION=26.15.1
 
 FROM node:${NODE_VERSION}-trixie AS base
 WORKDIR /app
 ENV HUSKY=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0
-RUN corepack enable
+# Node 25 and later don't include Corepack, which provides Yarn.
+RUN npm install -g corepack@0.37.0
 COPY package.json yarn.lock .yarnrc.yml ./
 
 FROM base AS build
