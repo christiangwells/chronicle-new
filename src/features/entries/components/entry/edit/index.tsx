@@ -151,12 +151,10 @@ function getDefaultValues(entry?: EntryWithTags) {
     date: entry.date,
     title: entry.title ?? '',
     text: entry.text,
-    tags: entry.tags.map(
-      (tag): TagInput => ({
-        type: 'existing',
-        id: tag.id,
-        text: tag.text,
-      }),
-    ),
+    tags: entry.tags.map((tag): TagInput => ({
+      type: 'existing',
+      id: tag.id,
+      text: tag.text,
+    })),
   }
 }

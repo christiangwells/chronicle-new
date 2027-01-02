@@ -8,7 +8,6 @@ import { authMiddleware } from '~/lib/auth/middleware'
 export const createEntry = createServerFn({ method: 'POST' })
   .middleware([authMiddleware])
   .validator(createEntrySchema)
-  .handler(
-    ({ context, data: { input } }): Promise<EntryWithTags> =>
-      saveNewEntry(context.session.user.id, input),
+  .handler(({ context, data: { input } }): Promise<EntryWithTags> =>
+    saveNewEntry(context.session.user.id, input),
   )
