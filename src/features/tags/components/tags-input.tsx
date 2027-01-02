@@ -80,10 +80,16 @@ export function TagsInput({
   )
 
   function addInputValue() {
-    if (canCreate) {
-      onChange([...value, { type: 'new', text: normalizedInput }])
-      setInputValue('')
+    const matchesInput = (tag: TagInput) =>
+      tag.text.toLowerCase() === normalizedInput.toLowerCase()
+
+    if (!value.some(matchesInput)) {
+      onChange([
+        ...value,
+        items.find(matchesInput) ?? { type: 'new', text: normalizedInput },
+      ])
     }
+    setInputValue('')
   }
 
   return (
@@ -98,6 +104,7 @@ export function TagsInput({
         }
         onChange(nextValue)
       }}
+      inputValue={inputValue}
       onInputValueChange={setInputValue}
     >
       <ComboboxChips ref={anchor} className={cn('w-full', className)}>
@@ -118,10 +125,19 @@ export function TagsInput({
           aria-invalid={ariaInvalid}
           placeholder={value.length === 0 ? placeholder : undefined}
           onKeyDownCapture={(event) => {
-            if (event.key === 'Tab' && canCreate) {
+            if (!normalizedInput || event.nativeEvent.isComposing) return
+
+            // With an option highlighted, Enter selects that instead
+            const isOptionHighlighted = event.currentTarget.hasAttribute(
+              'aria-activedescendant',
+            )
+
+            if (event.key === 'Tab') {
               addInputValue()
-            }
-            if (event.key === ',' && canCreate) {
+            } else if (
+              event.key === ',' ||
+              (event.key === 'Enter' && !isOptionHighlighted)
+            ) {
               event.preventDefault()
               addInputValue()
             }
