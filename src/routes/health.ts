@@ -9,27 +9,21 @@ export const Route = createFileRoute('/health')({
     middleware: [loggerMiddleware],
     handlers: {
       GET: async () => {
-        const checks = {
-          status: 'healthy',
-          timestamp: new Date().toISOString(),
-          uptime: process.uptime(),
-          memory: process.memoryUsage(),
-          database: await checkDatabase(),
-          version: process.env.npm_package_version,
-        }
-
-        return json(checks)
+        // Anyone can request this, so don't include any details
+        return (await isDatabaseAvailable())
+          ? json({ status: 'healthy' })
+          : json({ status: 'unhealthy' }, { status: 503 })
       },
     },
   },
 })
 
-async function checkDatabase() {
+async function isDatabaseAvailable(): Promise<boolean> {
   try {
     await prisma.$queryRaw`SELECT 1`
-    return { status: 'connected', latency: 0 }
+    return true
   } catch (error) {
     logger.error(error, 'Error checking database health')
-    return { status: 'error', error }
+    return false
   }
 }

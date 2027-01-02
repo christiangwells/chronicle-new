@@ -4,10 +4,15 @@ import { tanstackStartCookies } from 'better-auth/tanstack-start'
 
 import { prisma } from '~/db'
 
+import { isRegistrationAllowed } from './registration'
+
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: 'sqlite',
   }),
-  emailAndPassword: { enabled: true },
+  emailAndPassword: {
+    enabled: true,
+    disableSignUp: !isRegistrationAllowed(),
+  },
   plugins: [tanstackStartCookies()],
 })

@@ -1,0 +1,14 @@
+# Only what the build needs, so secrets and databases can't end up in an image
+*
+!package.json
+!yarn.lock
+!.yarnrc.yml
+!tsconfig.json
+!vite.config.ts
+!prisma.config.ts
+!prisma
+!public
+!src
+!deploy/entrypoint.sh
+**/*.db
+**/.env*

@@ -71,6 +71,48 @@ To build this application for production:
 yarn build
 ```
 
+# Deployment
+
+Chronicle runs as a single Docker container behind Traefik, with its SQLite database in a Docker volume. Only ever run one instance. Traefik must be on the same machine and read its routes from container labels.
+
+## First time
+
+On the server, clone this repository, then:
+
+```bash
+cd deploy
+cp .env.template .env
+```
+
+Fill in `.env`, with `ALLOW_REGISTRATION=true` for now, then build and start the container:
+
+```bash
+docker compose up -d --build
+```
+
+Create your account, set `ALLOW_REGISTRATION=false`, and run `docker compose up -d` again to close registration.
+
+## Updating
+
+```bash
+git pull
+cd deploy
+docker compose up -d --build
+```
+
+The database is updated to match `prisma/schema.prisma` each time the container starts. If that would lose data, Chronicle doesn't start, and `docker compose logs` shows why.
+
+## Resetting the database
+
+There are no migrations or backups until 1.0, so don't keep entries you care about here yet. To start again with an empty database, run this from `deploy`. It **deletes all entries, tags and users**:
+
+```bash
+docker compose down --volumes
+docker compose up -d
+```
+
+You'll need to open registration again to create your account.
+
 ## Testing
 
 This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:

@@ -34,6 +34,7 @@ Chronicle is a personal journal app: authenticated users write dated rich-text e
 - Rich-text editor (Tiptap): `src/components/ui/rich-text/**`
 - Shared utilities: `src/lib/**`, `src/hooks/**`
 - Auth: `src/lib/auth/index.ts` (server), `src/lib/auth/client.ts` (client), `src/lib/auth/middleware.ts`
+- Deployment: `Dockerfile`, `deploy/**` (Compose file for Traefik, startup script); instructions are in `README.md`
 - Prisma client instance: `src/db.ts` (import `prisma` from `~/db`)
 - Provider integrations: `src/integrations/**`
 - Prisma schema and seed: `prisma/schema.prisma`, `prisma/seed.ts`
@@ -60,6 +61,7 @@ A Husky pre-commit hook runs `lint-staged` (prettier + eslint on staged files).
 
 - Copy `.env.template` to `.env.local`. All `db:*` scripts load `.env.local` via `dotenv-cli`.
 - Required: `DATABASE_URL` (SQLite file, e.g. `file:./dev.db`), `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` (defaults to `http://localhost:3001`).
+- Optional: `ALLOW_REGISTRATION`. Registration is closed unless it is `true`, which `yarn db:seed` needs.
 - Never commit `.env*` files or `dev.db`.
 
 ## Database Workflow
@@ -68,9 +70,11 @@ A Husky pre-commit hook runs `lint-staged` (prettier + eslint on staged files).
 - Change schema in `prisma/schema.prisma`.
 - Then run:
   1.  `yarn db:generate`
-  2.  `yarn db:migrate` (or `yarn db:push` for local iteration)
+  2.  `yarn db:push`
   3.  `yarn db:seed` if seed data needs updates
-- There is no `prisma/migrations` directory yet; the database has been managed with `db:push`. Ask before introducing the first migration.
+- There are no migrations until 1.0, so don't create any. Use `db:push`, not `db:migrate`.
+- The deployed container runs `prisma db push` on startup (`deploy/entrypoint.sh`) and refuses to start if that would lose data. Never add `--accept-data-loss`.
+- Before 1.0: create the initial migration, run `prisma migrate deploy` on startup instead, and set up backups and CI. Until then, deployed data is disposable.
 - `Entry.date` is a string holding the date as the author wrote it (`2026-10-01T09:00`), with no timezone. Never convert it; see `docs/adr/0001-store-entry-dates-as-written.md`.
 - `User`, `Session`, `Account`, and `Verification` models are owned by better-auth; keep them compatible with its expected schema.
 - Tables are mapped to lowercase names via `@@map` (e.g. `entry`, `tag`); use those names in `$queryRaw`.
@@ -123,7 +127,7 @@ A Husky pre-commit hook runs `lint-staged` (prettier + eslint on staged files).
 - Type check passes (`yarn tsc --noEmit`).
 - No generated files manually modified.
 - Imports and naming follow existing conventions.
-- Any schema change includes generated/migration follow-through.
+- Any schema change includes the regenerated Prisma client.
 - New server functions that touch user data use `authMiddleware` and are scoped to the current user.
 
 ## Agent skills

@@ -1,0 +1,31 @@
+name: chronicle
+
+services:
+  chronicle:
+    build: ..
+    image: chronicle
+    restart: unless-stopped
+    environment:
+      BETTER_AUTH_URL: https://${CHRONICLE_HOST:?}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-false}
+      TZ: ${TZ:?}
+    volumes:
+      - data:/data
+    networks:
+      - traefik
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${TRAEFIK_NETWORK:?}
+      - traefik.http.routers.chronicle.rule=Host(`${CHRONICLE_HOST:?}`)
+      - traefik.http.routers.chronicle.entrypoints=${TRAEFIK_ENTRYPOINT:?}
+      - traefik.http.routers.chronicle.tls.certresolver=${TRAEFIK_CERT_RESOLVER:?}
+      - traefik.http.services.chronicle.loadbalancer.server.port=3000
+
+volumes:
+  data:
+
+networks:
+  traefik:
+    external: true
+    name: ${TRAEFIK_NETWORK:?}

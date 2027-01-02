@@ -6,9 +6,15 @@ import type { EntryInput } from '~/features/entries/lib'
 import { saveNewEntry } from '~/features/entries/lib/save-entry'
 import { type Tag } from '~/generated/prisma/client'
 import { auth } from '~/lib/auth'
+import { isRegistrationAllowed } from '~/lib/auth/registration'
 import { toDateTimeLocal } from '~/lib/dates'
 
 async function main() {
+  // Check before clearing anything, as creating the users would fail
+  if (!isRegistrationAllowed()) {
+    throw new Error('Set ALLOW_REGISTRATION=true in .env.local to seed')
+  }
+
   console.log('🌱 Seeding database...')
 
   // Clear existing data
