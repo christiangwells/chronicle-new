@@ -27,7 +27,7 @@ export const LoginForm: React.FC = () => {
     onSubmit: async ({ value }) => {
       try {
         // TODO: type the useForm call, right now it wants all 12 options to be typed
-        await authClient.signIn.email(value as Input, {
+        await authClient.signIn.email(value, {
           onSuccess: () => {
             router.navigate({ to: '/' })
             toast.dismiss()

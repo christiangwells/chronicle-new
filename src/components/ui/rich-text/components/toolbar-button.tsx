@@ -1,4 +1,4 @@
-import * as React from 'react'
+import type * as React from 'react'
 
 import { Toggle } from '~/components/ui/toggle'
 import {

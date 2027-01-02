@@ -7,7 +7,7 @@ import {
   PlusIcon,
   QuoteIcon,
 } from 'lucide-react'
-import * as React from 'react'
+import type * as React from 'react'
 
 import type { toggleVariants } from '~/components/ui/toggle'
 

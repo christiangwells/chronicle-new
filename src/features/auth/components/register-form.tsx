@@ -51,7 +51,7 @@ export const RegisterForm: React.FC = () => {
         logger.debug(value, 'Submitted user registration')
         // return
         // TODO: type the useForm call, right now it wants all 12 options to be typed
-        const { email, name, password } = value as Input
+        const { email, name, password } = value
         await authClient.signUp.email(
           { email, name, password },
           {
