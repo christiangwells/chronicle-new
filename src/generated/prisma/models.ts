@@ -11,6 +11,7 @@
 export type * from './models/User.ts'
 export type * from './models/Entry.ts'
 export type * from './models/Tag.ts'
+export type * from './models/Prompt.ts'
 export type * from './models/Session.ts'
 export type * from './models/Account.ts'
 export type * from './models/Verification.ts'

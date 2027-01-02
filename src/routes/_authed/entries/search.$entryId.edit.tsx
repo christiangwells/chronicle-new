@@ -25,6 +25,7 @@ function RouteComponent() {
       router.invalidate(),
       queryClient.invalidateQueries({ queryKey: ['entries'] }),
       queryClient.invalidateQueries({ queryKey: ['tags'] }),
+      queryClient.invalidateQueries({ queryKey: ['prompts'] }),
     ])
 
   const navigateToEntry = () => {

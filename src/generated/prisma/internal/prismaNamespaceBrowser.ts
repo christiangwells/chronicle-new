@@ -54,6 +54,7 @@ export const ModelName = {
   User: 'User',
   Entry: 'Entry',
   Tag: 'Tag',
+  Prompt: 'Prompt',
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification'
@@ -93,6 +94,7 @@ export const EntryScalarFieldEnum = {
   title: 'title',
   text: 'text',
   plainText: 'plainText',
+  promptId: 'promptId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -108,6 +110,19 @@ export const TagScalarFieldEnum = {
 } as const
 
 export type TagScalarFieldEnum = (typeof TagScalarFieldEnum)[keyof typeof TagScalarFieldEnum]
+
+
+export const PromptScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  body: 'body',
+  userId: 'userId',
+  archivedAt: 'archivedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PromptScalarFieldEnum = (typeof PromptScalarFieldEnum)[keyof typeof PromptScalarFieldEnum]
 
 
 export const SessionScalarFieldEnum = {

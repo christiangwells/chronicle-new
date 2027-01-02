@@ -6,9 +6,10 @@ import type React from 'react'
 import { Badge } from '~/components/ui/badge'
 import { Button } from '~/components/ui/button'
 import { ScrollArea } from '~/components/ui/scroll-area'
-import type { EntryWithTags } from '~/features/entries/types'
+import type { EntryWithPrompt } from '~/features/entries/types'
+import { PromptBox } from '~/features/prompts/components/prompt-box'
 
-export const ReadOnlyEntry: React.FC<{ entry: EntryWithTags }> = ({
+export const ReadOnlyEntry: React.FC<{ entry: EntryWithPrompt }> = ({
   entry,
 }) => {
   const closeRoute = useCloseRoute()
@@ -40,8 +41,13 @@ export const ReadOnlyEntry: React.FC<{ entry: EntryWithTags }> = ({
           <div className="size-8" />
         )}
       </div>
-      <h5 className="my-2 font-bold">{entry.title}</h5>
       <ScrollArea className="min-h-0 flex-1">
+        {entry.prompt && (
+          <div className="mb-4">
+            <PromptBox prompt={entry.prompt} />
+          </div>
+        )}
+        <h5 className="mt-2 mb-4 font-bold">{entry.title}</h5>
         <div
           dangerouslySetInnerHTML={{ __html: entry.text }}
           className="text-card-foreground/70 space-y-2"

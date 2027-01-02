@@ -1,7 +1,9 @@
-import type { Entry, Tag } from '~/generated/prisma/client'
+import type { Entry, Prompt, Tag } from '~/generated/prisma/client'
 
 // `plainText` is omitted globally (see `~/db`)
 export type EntryWithTags = Omit<Entry, 'plainText'> & { tags: Tag[] }
+
+export type EntryWithPrompt = EntryWithTags & { prompt: Prompt | null }
 
 export enum EntryContextType {
   month = 'month',

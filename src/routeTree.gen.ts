@@ -14,6 +14,7 @@ import { Route as UnauthedRouteRouteImport } from './routes/_unauthed/route'
 import { Route as HealthRouteImport } from './routes/health'
 import { Route as LogoutRouteImport } from './routes/logout'
 import { Route as AuthedIndexRouteImport } from './routes/_authed/index'
+import { Route as AuthedPromptsRouteImport } from './routes/_authed/prompts'
 import { Route as UnauthedLoginRouteImport } from './routes/_unauthed/login'
 import { Route as UnauthedRegisterRouteImport } from './routes/_unauthed/register'
 import { Route as AuthedEntriesIndexRouteImport } from './routes/_authed/entries/index'
@@ -49,6 +50,11 @@ const LogoutRoute = LogoutRouteImport.update({
 const AuthedIndexRoute = AuthedIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AuthedRouteRoute,
+} as any)
+const AuthedPromptsRoute = AuthedPromptsRouteImport.update({
+  id: '/prompts',
+  path: '/prompts',
   getParentRoute: () => AuthedRouteRoute,
 } as any)
 const UnauthedLoginRoute = UnauthedLoginRouteImport.update({
@@ -128,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/': typeof AuthedIndexRoute
   '/health': typeof HealthRoute
   '/logout': typeof LogoutRoute
+  '/prompts': typeof AuthedPromptsRoute
   '/login': typeof UnauthedLoginRoute
   '/register': typeof UnauthedRegisterRoute
   '/entries/new': typeof AuthedEntriesNewRoute
@@ -146,6 +153,7 @@ export interface FileRoutesByTo {
   '/': typeof AuthedIndexRoute
   '/health': typeof HealthRoute
   '/logout': typeof LogoutRoute
+  '/prompts': typeof AuthedPromptsRoute
   '/login': typeof UnauthedLoginRoute
   '/register': typeof UnauthedRegisterRoute
   '/entries/new': typeof AuthedEntriesNewRoute
@@ -165,6 +173,7 @@ export interface FileRoutesById {
   '/_unauthed': typeof UnauthedRouteRouteWithChildren
   '/health': typeof HealthRoute
   '/logout': typeof LogoutRoute
+  '/_authed/prompts': typeof AuthedPromptsRoute
   '/_unauthed/login': typeof UnauthedLoginRoute
   '/_unauthed/register': typeof UnauthedRegisterRoute
   '/_authed/': typeof AuthedIndexRoute
@@ -186,6 +195,7 @@ export interface FileRouteTypes {
     | '/'
     | '/health'
     | '/logout'
+    | '/prompts'
     | '/login'
     | '/register'
     | '/entries/new'
@@ -204,6 +214,7 @@ export interface FileRouteTypes {
     | '/'
     | '/health'
     | '/logout'
+    | '/prompts'
     | '/login'
     | '/register'
     | '/entries/new'
@@ -222,6 +233,7 @@ export interface FileRouteTypes {
     | '/_unauthed'
     | '/health'
     | '/logout'
+    | '/_authed/prompts'
     | '/_unauthed/login'
     | '/_unauthed/register'
     | '/_authed/'
@@ -281,6 +293,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof AuthedIndexRouteImport
+      parentRoute: typeof AuthedRouteRoute
+    }
+    '/_authed/prompts': {
+      id: '/_authed/prompts'
+      path: '/prompts'
+      fullPath: '/prompts'
+      preLoaderRoute: typeof AuthedPromptsRouteImport
       parentRoute: typeof AuthedRouteRoute
     }
     '/_unauthed/login': {
@@ -426,6 +445,7 @@ const AuthedEntriesByContextTypeRouteWithChildren =
   )
 
 interface AuthedRouteRouteChildren {
+  AuthedPromptsRoute: typeof AuthedPromptsRoute
   AuthedIndexRoute: typeof AuthedIndexRoute
   AuthedEntriesNewRoute: typeof AuthedEntriesNewRoute
   AuthedEntriesSearchRoute: typeof AuthedEntriesSearchRouteWithChildren
@@ -434,6 +454,7 @@ interface AuthedRouteRouteChildren {
 }
 
 const AuthedRouteRouteChildren: AuthedRouteRouteChildren = {
+  AuthedPromptsRoute: AuthedPromptsRoute,
   AuthedIndexRoute: AuthedIndexRoute,
   AuthedEntriesNewRoute: AuthedEntriesNewRoute,
   AuthedEntriesSearchRoute: AuthedEntriesSearchRouteWithChildren,

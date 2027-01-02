@@ -4,7 +4,7 @@ import dayjs, { type Dayjs } from 'dayjs'
 import { prisma } from '~/db'
 import type { EntryInput } from '~/features/entries/lib'
 import { saveNewEntry } from '~/features/entries/lib/save-entry'
-import { type Tag } from '~/generated/prisma/client'
+import { type Prompt, type Tag } from '~/generated/prisma/client'
 import { auth } from '~/lib/auth'
 import { isRegistrationAllowed } from '~/lib/auth/registration'
 import { toDateTimeLocal } from '~/lib/dates'
@@ -24,7 +24,9 @@ async function main() {
 
   const tags = await createTags(mainUserId)
 
-  await createEntries(mainUserId, tags)
+  const prompts = await createPrompts(mainUserId)
+
+  await createEntries(mainUserId, tags, prompts)
 
   console.log(`✅ Created seed`)
 }
@@ -33,6 +35,7 @@ function clearTables() {
   return prisma.$transaction([
     prisma.entry.deleteMany(),
     prisma.tag.deleteMany(),
+    prisma.prompt.deleteMany(),
     prisma.user.deleteMany(),
   ])
 }
@@ -69,7 +72,29 @@ async function createTags(userId: string) {
   })
 }
 
-async function createEntries(userId: string, allTags: Tag[]) {
+function createPrompts(userId: string) {
+  return prisma.prompt.createManyAndReturn({
+    data: [
+      { name: 'Gratitude', body: 'What are three things I am grateful for?' },
+      {
+        name: 'Weekly review',
+        body: 'Looking back on this week:\n- What went well?\n- What was hard?\n- What do I want to change?',
+      },
+      { body: 'What would I tell myself from a year ago?' },
+      {
+        name: 'Morning pages',
+        body: 'Write whatever comes to mind, without stopping.',
+        archivedAt: new Date(),
+      },
+    ].map((prompt) => ({ ...prompt, userId })),
+  })
+}
+
+async function createEntries(
+  userId: string,
+  allTags: Tag[],
+  allPrompts: Prompt[],
+) {
   // Start from yesterday, so any new entries are guaranteed to be the latest
   const startDate = dayjs().subtract(1, 'day').startOf('day')
 
@@ -83,11 +108,18 @@ async function createEntries(userId: string, allTags: Tag[]) {
 
     const currentDate = startDate.subtract(i, 'days')
     // Can't create many because it doesn't allow many-to-many foreign keys
-    await saveNewEntry(userId, createEntryInput(currentDate, allTags))
+    await saveNewEntry(
+      userId,
+      createEntryInput(currentDate, allTags, allPrompts),
+    )
   }
 }
 
-function createEntryInput(day: Dayjs, allTags: Tag[]): EntryInput {
+function createEntryInput(
+  day: Dayjs,
+  allTags: Tag[],
+  allPrompts: Prompt[],
+): EntryInput {
   const date = toDateTimeLocal(
     faker.date.between({
       from: day.toISOString(),
@@ -110,7 +142,11 @@ function createEntryInput(day: Dayjs, allTags: Tag[]): EntryInput {
       text: tagText,
     }))
 
-  return { date, title, text, tags }
+  // 20% chance of using a prompt
+  const promptId =
+    Math.random() <= 0.2 ? faker.helpers.arrayElement(allPrompts).id : null
+
+  return { date, title, text, tags, promptId }
 }
 
 main()

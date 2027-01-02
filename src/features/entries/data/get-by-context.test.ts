@@ -27,6 +27,7 @@ function create(entryDate: string, tags: string[] = []) {
         title: '',
         text: '<p>Hello</p>',
         tags: tags.map((text) => ({ type: 'new' as const, text })),
+        promptId: null,
       },
     },
   })

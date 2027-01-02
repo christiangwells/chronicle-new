@@ -114,7 +114,7 @@ function SearchResults({ onReset }: { onReset: () => void }) {
                   </EmptyMedia>
                   <EmptyTitle>Search your journal</EmptyTitle>
                   <EmptyDescription>
-                    Enter some keywords, or filter by date or tags.
+                    Enter some keywords, or filter by date, tags or prompt.
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>

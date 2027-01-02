@@ -16,13 +16,14 @@ export const searchEntries = createServerFn()
   .handler(
     async ({
       context,
-      data: { q, from, to, tags, match, sort, limit },
+      data: { q, from, to, tags, prompt, match, sort, limit },
     }): Promise<{ results: SearchResult[]; total: number }> => {
       const userId = context.session.user.id
       const terms = parseSearchTerms(q)
 
       const where: Prisma.EntryWhereInput = {
         authorId: userId,
+        promptId: prompt,
         date: {
           gte: from,
           lte: to && `${to}T23:59`,

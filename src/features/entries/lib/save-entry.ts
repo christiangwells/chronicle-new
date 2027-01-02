@@ -13,6 +13,7 @@ export async function saveNewEntry(
   userId: string,
   input: EntryInput,
 ): Promise<EntryWithTags> {
+  await checkPrompt(userId, input.promptId)
   const { existingTags, newTags } = await resolveTags(userId, input.tags)
 
   return prisma.entry.create({
@@ -31,6 +32,7 @@ export async function saveExistingEntry(
   id: number,
   input: EntryInput,
 ): Promise<EntryWithTags> {
+  await checkPrompt(userId, input.promptId)
   const { existingTags, newTags } = await resolveTags(userId, input.tags)
 
   return prisma.entry.update({
@@ -43,12 +45,23 @@ export async function saveExistingEntry(
   })
 }
 
-function getEntryFields({ date, title, text }: EntryInput) {
+function getEntryFields({ date, title, text, promptId }: EntryInput) {
   return {
     date,
     title: title.trim() || null,
     text,
     plainText: htmlToPlainText(text),
+    promptId,
+  }
+}
+
+/** Archived prompts are allowed, as entries keep them and one can be archived mid-edit. */
+async function checkPrompt(userId: string, promptId: number | null) {
+  if (promptId === null) return
+
+  const count = await prisma.prompt.count({ where: { id: promptId, userId } })
+  if (count === 0) {
+    throw new Error('The prompt does not belong to this user')
   }
 }
 

@@ -35,7 +35,9 @@ export const AppHeader: React.FC = () => {
         <div className="flex flex-1 items-center gap-4 sm:gap-6">
           <Link to="/" className="flex items-center gap-4">
             <Quill className="size-6 sm:size-8" />
-            <span className="font-semibold sm:text-2xl">Chronicle</span>
+            <span className="sr-only font-semibold sm:not-sr-only sm:text-2xl">
+              Chronicle
+            </span>
           </Link>
           <nav className="flex items-center gap-1">
             <Button variant="secondary" size="sm" asChild>
@@ -44,6 +46,14 @@ export const AppHeader: React.FC = () => {
                 className="data-[status=active]:text-primary-foreground data-[status=active]:bg-primary"
               >
                 Entries
+              </Link>
+            </Button>
+            <Button variant="secondary" size="sm" asChild>
+              <Link
+                to="/prompts"
+                className="data-[status=active]:text-primary-foreground data-[status=active]:bg-primary"
+              >
+                Prompts
               </Link>
             </Button>
           </nav>

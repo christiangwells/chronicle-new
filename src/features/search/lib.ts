@@ -2,6 +2,7 @@ import dayjs from 'dayjs'
 import { z } from 'zod'
 
 import type { EntryWithTags } from '~/features/entries/types'
+import { promptIdSchema } from '~/features/prompts/lib'
 
 export const DEFAULT_SEARCH_LIMIT = 50
 export const MAX_SEARCH_LIMIT = 500
@@ -32,6 +33,7 @@ export const entrySearchSchema = z.object({
     .transform((tags) => (tags.length > 0 ? tags : undefined))
     .optional()
     .catch(undefined),
+  prompt: promptIdSchema.optional().catch(undefined),
   match: tagMatchSchema.optional().catch(undefined),
   sort: sortSchema.optional().catch(undefined),
   limit: z
@@ -50,6 +52,7 @@ export const searchEntriesSchema = z.object({
   from: dateStringSchema.optional(),
   to: dateStringSchema.optional(),
   tags: z.array(z.string()).default([]),
+  prompt: promptIdSchema.optional(),
   match: tagMatchSchema.default('all'),
   sort: sortSchema.default('newest'),
   limit: z
@@ -63,7 +66,13 @@ export const searchEntriesSchema = z.object({
 export type SearchResult = Omit<EntryWithTags, 'text'> & { snippet: string }
 
 export function hasActiveFilters(search: EntrySearch): boolean {
-  return !!(search.q || search.from || search.to || search.tags?.length)
+  return !!(
+    search.q ||
+    search.from ||
+    search.to ||
+    search.tags?.length ||
+    search.prompt
+  )
 }
 
 /**

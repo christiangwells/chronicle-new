@@ -17,6 +17,7 @@ model User {
   updatedAt     DateTime  @updatedAt
   entries       Entry[]
   tags          Tag[]
+  prompts       Prompt[]
   sessions      Session[]
   accounts      Account[]
 
@@ -35,12 +36,16 @@ model Entry {
   text      String
   // Plain text version of `text` (which is HTML) for keyword search
   plainText String   @default("")
+  promptId  Int?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   author    User     @relation(fields: [authorId], references: [id])
   tags      Tag[]    @relation("_entry_to_tag")
+  // Prompts with entries can only be archived
+  prompt    Prompt?  @relation(fields: [promptId], references: [id], onDelete: Restrict)
 
   @@index([authorId, date])
+  @@index([promptId])
   @@map("entry")
 }
 
@@ -54,6 +59,22 @@ model Tag {
 
   @@unique([text, userId])
   @@map("tag")
+}
+
+model Prompt {
+  id         Int       @id @default(autoincrement())
+  // Unique ignoring case, which `save-prompt.ts` checks
+  name       String?
+  body       String
+  userId     String
+  archivedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  user       User      @relation(fields: [userId], references: [id])
+  entries    Entry[]
+
+  @@unique([userId, name])
+  @@map("prompt")
 }
 
 model Session {

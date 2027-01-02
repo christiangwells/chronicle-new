@@ -14,6 +14,7 @@ function buildInput(input: Partial<EntryInput> = {}): EntryInput {
     title: 'Title',
     text: '<p>Hello</p>',
     tags: [],
+    promptId: null,
     ...input,
   }
 }
@@ -77,6 +78,15 @@ describe.each([
     await expect(
       save(buildInput({ tags: [{ type: 'existing', id, text }] })),
     ).rejects.toThrow('One or more tags do not belong to this user')
+  })
+
+  it('sets and clears the prompt, which can be archived', async () => {
+    const { id } = await prisma.prompt.create({
+      data: { userId, body: 'What went well?', archivedAt: new Date() },
+    })
+
+    expect((await save(buildInput({ promptId: id }))).promptId).toBe(id)
+    expect((await save(buildInput({ promptId: null }))).promptId).toBeNull()
   })
 
   it('trims the title, and stores a blank one as null', async () => {

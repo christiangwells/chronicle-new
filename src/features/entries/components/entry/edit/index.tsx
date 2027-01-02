@@ -10,7 +10,8 @@ import { MinimalTiptapEditor } from '~/components/ui/rich-text'
 import { ScrollArea } from '~/components/ui/scroll-area'
 import { entrySchema } from '~/features/entries/lib'
 import type { EntryInput } from '~/features/entries/lib'
-import type { EntryWithTags } from '~/features/entries/types'
+import type { EntryWithPrompt } from '~/features/entries/types'
+import { PromptPicker } from '~/features/prompts/components/prompt-picker'
 import { TagsInput } from '~/features/tags/components/tags-input'
 import type { TagInput } from '~/features/tags/lib'
 import { toDateTimeLocal } from '~/lib/dates'
@@ -18,7 +19,9 @@ import { toDateTimeLocal } from '~/lib/dates'
 import { EntryControls } from './controls'
 
 interface EditEntryProps {
-  entry?: EntryWithTags
+  entry?: EntryWithPrompt
+  /** The prompt to start a new entry with */
+  initialPromptId?: number
   onCancel: () => void
   onSubmit: (entry: EntryInput) => void | Promise<void>
   onDelete: () => void // TODO: This could probably move to the read-only component
@@ -26,12 +29,13 @@ interface EditEntryProps {
 
 export const EditEntry: React.FC<EditEntryProps> = ({
   entry,
+  initialPromptId,
   onCancel,
   onSubmit,
   onDelete,
 }) => {
   const form = useForm({
-    defaultValues: getDefaultValues(entry),
+    defaultValues: getDefaultValues(entry, initialPromptId),
     validators: {
       onSubmit: entrySchema,
     },
@@ -82,6 +86,16 @@ export const EditEntry: React.FC<EditEntryProps> = ({
 
       <ScrollArea className="entry-edit-scroll-area min-h-0 flex-1">
         <div className="flex h-full min-h-0 flex-col gap-2">
+          <form.Field name="promptId">
+            {(field) => (
+              <PromptPicker
+                value={field.state.value}
+                onChange={field.handleChange}
+                savedPromptId={entry?.promptId}
+              />
+            )}
+          </form.Field>
+
           <form.Field name="title">
             {(field) => (
               <Field>
@@ -137,13 +151,17 @@ export const EditEntry: React.FC<EditEntryProps> = ({
   )
 }
 
-function getDefaultValues(entry?: EntryWithTags) {
+function getDefaultValues(
+  entry?: EntryWithPrompt,
+  initialPromptId?: number,
+): EntryInput {
   if (!entry) {
     return {
       date: toDateTimeLocal(new Date()),
       title: '',
       text: '',
       tags: [],
+      promptId: initialPromptId ?? null,
     }
   }
 
@@ -156,5 +174,6 @@ function getDefaultValues(entry?: EntryWithTags) {
       id: tag.id,
       text: tag.text,
     })),
+    promptId: entry.promptId,
   }
 }

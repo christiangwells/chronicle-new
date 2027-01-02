@@ -7,7 +7,7 @@ import {
   entryContextSchema,
   isInEntryContext,
 } from '~/features/entries/lib/entry-context'
-import type { EntryWithTags } from '~/features/entries/types'
+import type { EntryWithPrompt } from '~/features/entries/types'
 import { authMiddleware } from '~/lib/auth/middleware'
 
 export const getEntryByUuid = createServerFn()
@@ -19,7 +19,7 @@ export const getEntryByUuid = createServerFn()
     async ({
       context,
       data: { uuid, entryContext },
-    }): Promise<EntryWithTags> => {
+    }): Promise<EntryWithPrompt> => {
       const userId = context.session.user.id
 
       const entry = await prisma.entry.findUniqueOrThrow({
@@ -29,7 +29,7 @@ export const getEntryByUuid = createServerFn()
         // the user) but ideally it would be selection order. Would need to make a custom many-
         // to-many table for that, which makes things a little less nice and simple in prisma.
         // Will also need to do this for other queries on entries
-        include: { tags: { orderBy: { text: 'asc' } } },
+        include: { tags: { orderBy: { text: 'asc' } }, prompt: true },
       })
 
       // If this is being retrieved as part of a context, validate that it belongs there. This avoids

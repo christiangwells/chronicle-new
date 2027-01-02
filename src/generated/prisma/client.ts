@@ -57,6 +57,11 @@ export type Entry = Prisma.EntryModel
  */
 export type Tag = Prisma.TagModel
 /**
+ * Model Prompt
+ * 
+ */
+export type Prompt = Prisma.PromptModel
+/**
  * Model Session
  * 
  */

@@ -42,6 +42,7 @@ function create(date: string) {
         title: '',
         text: '<p>Hello</p>',
         tags: [{ type: 'new', text: 'work' }],
+        promptId: null,
       },
     },
   })
@@ -56,7 +57,7 @@ describe('entry dates', () => {
     const entry = await create('2026-10-04T02:30')
     expect(entry.date).toBe('2026-10-04T02:30')
 
-    const input = { title: '', text: entry.text, tags: [] }
+    const input = { title: '', text: entry.text, tags: [], promptId: null }
     const updated = await updateEntry({
       data: { id: entry.id, input: { ...input, date: entry.date } },
     })

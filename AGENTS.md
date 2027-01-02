@@ -4,7 +4,7 @@
 
 Build and maintain Chronicle (TanStack Start + React + TypeScript + Prisma/SQLite) with minimal, safe, reviewable changes.
 
-Chronicle is a personal journal app: authenticated users write dated rich-text entries, tag them, and browse them by month, date, or tag.
+Chronicle is a personal journal app: authenticated users write dated rich-text entries, tag them, and browse them by month, date, or tag. Entries can be written in response to a reusable prompt.
 
 ## Core Rules
 
@@ -95,6 +95,7 @@ A Husky pre-commit hook runs `lint-staged` (prettier + eslint on staged files).
 - Validate input with `.validator(...)`, preferably a zod schema from `src/features/<feature>/lib.ts`.
 - Logic shared within a feature goes in its `lib.ts`. If that gets too big, make it a `lib/` folder with several modules (see `src/features/entries/lib/`). Don't re-export server-only modules from `lib/index.ts`, as client components import it.
 - Only create or update entries through `src/features/entries/lib/save-entry.ts`, including in scripts. It keeps `plainText` (used by search) and tags consistent.
+- Likewise, only create or update prompts through `src/features/prompts/lib/save-prompt.ts`, which keeps their names unique. Prompts with entries can be archived but not deleted; see `docs/adr/0002-show-prompts-with-their-current-wording.md`.
 - Declare explicit return types on handlers (e.g. `Promise<EntryWithTags>`).
 - Route data is usually loaded in a route `loader` and read with `Route.useLoaderData()`. After mutations, call `router.invalidate()`.
 - Where TanStack Query is used, colocate a `use...Query` hook with the server function and wrap it with `useServerFn`.

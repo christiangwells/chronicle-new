@@ -21,6 +21,7 @@ import {
 
 import { DateFilter } from './date-filter'
 import { KeywordInput } from './keyword-input'
+import { PromptFilter } from './prompt-filter'
 import { TagsFilter } from './tags-filter'
 
 interface SearchSidebarProps {
@@ -93,6 +94,10 @@ export const SearchSidebar: React.FC<SearchSidebarProps> = ({
             )}
           </SidebarGroupContent>
         </SidebarGroup>
+        <PromptFilter
+          value={search.prompt}
+          onChange={(prompt) => onChange({ prompt })}
+        />
         <SidebarGroup>
           <SidebarGroupLabel>Sort</SidebarGroupLabel>
           <SidebarGroupContent className="px-2">

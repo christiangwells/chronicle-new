@@ -17,6 +17,7 @@ export const entrySchema = z
     title: z.string(),
     text: z.string(),
     tags: z.array(tagInputSchema),
+    promptId: z.number().int().positive().nullable(),
   })
   .superRefine(({ tags }, context) => {
     const tagNames = new Set<string>()
