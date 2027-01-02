@@ -50,7 +50,6 @@
     "cn": "^0.5.2",
     "date-fns": "^4.4.0",
     "dayjs": "^1.11.23",
-    "ky": "^1.14.3",
     "lowlight": "^3.3.0",
     "lucide-react": "^1.98.0",
     "nitro": "^3.0.26123000",
@@ -89,11 +88,9 @@
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "tailwindcss-animate": "^1.0.7",
     "tsx": "^4.23.18",
     "typescript": "^6.0.3",
     "vite": "^8.4.6",
-    "vitest": "^5.1.2",
-    "web-vitals": "^5.3.0"
+    "vitest": "^5.1.2"
   }
 }
